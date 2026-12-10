@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Adhya – AI-Powered Collaborative Workspace
 
 <div align="center">
@@ -283,3 +284,7 @@ For additional details, refer to the [LICENSE](LICENSE) file.
 **Adhya – Bringing ideas, intelligence, and collaboration together.**
 
 </div>
+=======
+# Adhya
+Adhya – An AI-powered collaborative workspace that brings intelligent assistance, interactive canvas, and document creation together in one platform.
+>>>>>>> d5c700099bc297f3652f9a169a1eb14685c07abb
