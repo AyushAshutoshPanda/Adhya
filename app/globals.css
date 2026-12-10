@@ -1,0 +1,419 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  /* Bind Tailwind's font-sans to the Geist variable next/font actually injects */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-display);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Adhya is dark-mode only, so :root and .dark share one palette — no light variant to maintain. */
+:root,
+.dark {
+  --background: oklch(0.13 0.004 285);
+  --foreground: oklch(0.97 0.002 285);
+  --card: oklch(0.17 0.005 285);
+  --card-foreground: oklch(0.97 0.002 285);
+  --popover: oklch(0.18 0.005 285);
+  --popover-foreground: oklch(0.97 0.002 285);
+  /* Amber accent — brand color, deliberately not the generic AI-purple */
+  --primary: oklch(0.74 0.16 55);
+  --primary-foreground: oklch(0.15 0.02 55);
+  --secondary: oklch(0.24 0.006 285);
+  --secondary-foreground: oklch(0.97 0.002 285);
+  --muted: oklch(0.22 0.006 285);
+  --muted-foreground: oklch(0.64 0.01 285);
+  --accent: oklch(0.27 0.02 55);
+  --accent-foreground: oklch(0.93 0.03 60);
+  --destructive: oklch(0.65 0.22 25);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.74 0.16 55 / 50%);
+  --chart-1: oklch(0.74 0.16 55);
+  --chart-2: oklch(0.6 0.14 40);
+  --chart-3: oklch(0.5 0.02 285);
+  --chart-4: oklch(0.4 0.01 285);
+  --chart-5: oklch(0.3 0.01 285);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.15 0.004 285);
+  --sidebar-foreground: oklch(0.97 0.002 285);
+  --sidebar-primary: oklch(0.74 0.16 55);
+  --sidebar-primary-foreground: oklch(0.15 0.02 55);
+  --sidebar-accent: oklch(0.22 0.006 285);
+  --sidebar-accent-foreground: oklch(0.97 0.002 285);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.74 0.16 55 / 50%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground relative;
+  }
+
+  html {
+    @apply font-sans;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+  }
+
+  /* Doc headings belong to the document, so they keep the editor's own font. */
+  .bn-container :is(h1, h2, h3) {
+    font-family: inherit;
+  }
+}
+
+/* Topographic contours (public/textures/topo.svg): Adhya's background identity, a nod to
+   mapping unknown territory. Opt-in per section, never over the doc or canvas editors.
+   The SVG is used as a mask over a color gradient, so lines glow amber at the center and cool to grey
+   at the edges; a second mask layer fades the whole map out softly. */
+@utility topo-bg {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse 40% 50% at 50% 42%,
+        oklch(0.78 0.16 60),
+        oklch(0.74 0.16 55 / 0.55) 45%,
+        oklch(1 0 0 / 0.45) 75%);
+    mask-image:
+      url("/textures/gemini-svg.svg"),
+      radial-gradient(ellipse 75% 70% at 50% 45%, black 30%, transparent 85%);
+    mask-size: cover, 100% 100%;
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-composite: intersect;
+    opacity: 0.55;
+  }
+}
+
+/* Registration marks: small amber corner ticks just outside an element, like the crop marks on a
+   printed map sheet. Put it on a wrapper, since an overflow-hidden element would clip them. */
+@utility survey-frame {
+  position: relative;
+
+  &::after {
+    --mark: oklch(0.74 0.16 55 / 0.7);
+    --size: 14px;
+    content: "";
+    position: absolute;
+    inset: -8px;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--mark), var(--mark)) top left / var(--size) 1px,
+      linear-gradient(var(--mark), var(--mark)) top left / 1px var(--size),
+      linear-gradient(var(--mark), var(--mark)) top right / var(--size) 1px,
+      linear-gradient(var(--mark), var(--mark)) top right / 1px var(--size),
+      linear-gradient(var(--mark), var(--mark)) bottom left / var(--size) 1px,
+      linear-gradient(var(--mark), var(--mark)) bottom left / 1px var(--size),
+      linear-gradient(var(--mark), var(--mark)) bottom right / var(--size) 1px,
+      linear-gradient(var(--mark), var(--mark)) bottom right / 1px var(--size);
+    background-repeat: no-repeat;
+  }
+}
+
+/* Scroll-linked tilt: starts leaning back from the top, shifted up to close the gap the tilt
+   opens above it, and settles flat into its normal position over the first 500px of scroll. Pure CSS (scroll-driven animations); browsers without support, and anyone who
+   prefers reduced motion, just see it flat. */
+@keyframes scroll-tilt {
+  from {
+    transform: perspective(1400px) translateY(-70px) rotateX(22deg) scale(0.96);
+  }
+
+  to {
+    transform: perspective(1400px) translateY(0) rotateX(0deg) scale(1);
+  }
+}
+
+@utility scroll-tilt {
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: scroll-tilt linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 500px;
+    }
+  }
+}
+
+
+/* =========================================
+   ADHYA — ANIMATED BRAND LOGO
+   Transparent background, no card container
+========================================= */
+
+.adhya-brand-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: transparent;
+}
+
+/* Ambient glow behind the logo */
+.adhya-brand-aura {
+  position: absolute;
+  z-index: -1;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: rgba(190, 205, 235, 0.13);
+  filter: blur(85px);
+  animation: adhya-aura-pulse 5s ease-in-out infinite;
+}
+
+/* Main logo symbol */
+.adhya-brand-symbol {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* A-shaped logo */
+.adhya-brand-mark {
+  position: relative;
+  z-index: 2;
+  width: 105px;
+  height: 105px;
+  filter: drop-shadow(0 0 12px rgba(210, 225, 255, 0.25));
+  animation: adhya-mark-float 4s ease-in-out infinite;
+}
+
+.adhya-brand-mark svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Orbit rings */
+.adhya-brand-orbit {
+  position: absolute;
+  width: 145px;
+  height: 55px;
+  border: 1px solid rgba(210, 225, 255, 0.4);
+  border-radius: 50%;
+}
+
+.adhya-orbit-one {
+  transform: rotate(-35deg);
+  animation: adhya-orbit-one 8s linear infinite;
+}
+
+.adhya-orbit-two {
+  width: 155px;
+  height: 65px;
+  border-color: rgba(210, 225, 255, 0.2);
+  transform: rotate(45deg);
+  animation: adhya-orbit-two 11s linear infinite;
+}
+
+/* Glow inside the logo */
+.adhya-brand-core-glow {
+  position: absolute;
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  background: rgba(190, 210, 255, 0.2);
+  filter: blur(35px);
+  animation: adhya-core-pulse 3s ease-in-out infinite;
+}
+
+/* ADHYA wordmark */
+.adhya-brand-name {
+  position: relative;
+  z-index: 2;
+  margin-top: 15px;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  color: #f4f5f8;
+  text-shadow: 0 0 25px rgba(220, 230, 255, 0.15);
+}
+
+/* Tagline */
+.adhya-brand-tagline {
+  margin-top: 8px;
+  font-size: 9px;
+  letter-spacing: 0.38em;
+  color: rgba(210, 220, 240, 0.55);
+}
+
+/* Bottom status */
+.adhya-brand-status {
+  position: absolute;
+  bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-geist-mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: rgba(220, 225, 235, 0.5);
+}
+
+.adhya-brand-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #dce7ff;
+  box-shadow: 0 0 12px rgba(210, 225, 255, 0.9);
+  animation: adhya-status-pulse 2s ease-in-out infinite;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes adhya-mark-float {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-6px) scale(1.035);
+  }
+}
+
+@keyframes adhya-orbit-one {
+  from {
+    transform: rotate(-35deg);
+  }
+
+  to {
+    transform: rotate(325deg);
+  }
+}
+
+@keyframes adhya-orbit-two {
+  from {
+    transform: rotate(45deg);
+  }
+
+  to {
+    transform: rotate(-315deg);
+  }
+}
+
+@keyframes adhya-core-pulse {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 0.85;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes adhya-aura-pulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.9);
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes adhya-status-pulse {
+  0%, 100% {
+    opacity: 0.35;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 640px) {
+  .adhya-brand-symbol {
+    transform: scale(0.85);
+  }
+
+  .adhya-brand-name {
+    font-size: 27px;
+  }
+
+  .adhya-brand-tagline {
+    font-size: 8px;
+    letter-spacing: 0.25em;
+  }
+
+  .adhya-brand-status {
+    font-size: 8px;
+    letter-spacing: 0.12em;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .adhya-brand-aura,
+  .adhya-brand-mark,
+  .adhya-brand-orbit,
+  .adhya-brand-core-glow,
+  .adhya-brand-status-dot {
+    animation: none !important;
+  }
+}

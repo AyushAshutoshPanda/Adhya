@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <defs>
+    
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090D16" />
+      <stop offset="50%" stop-color="#0E1526" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+
+    
+    <linearGradient id="line-grad-1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.18" />
+      <stop offset="50%" stop-color="#818CF8" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#C084FC" stop-opacity="0.18" />
+    </linearGradient>
+
+    <linearGradient id="line-grad-2" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0.22" />
+    </linearGradient>
+
+    
+    <pattern id="dot-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#94A3B8" fill-opacity="0.14" />
+    </pattern>
+  </defs>
+
+  
+  <rect width="800" height="800" fill="url(#bg-grad)" />
+  <rect width="800" height="800" fill="url(#dot-grid)" />
+
+  
+  <g fill="none" stroke-linecap="round">
+    <path d="M0,120 C200,40 300,220 500,140 C650,80 720,160 800,120" stroke="url(#line-grad-1)" stroke-width="1.5" />
+    <path d="M0,160 C210,80 310,260 510,180 C660,120 730,200 800,160" stroke="url(#line-grad-1)" stroke-width="1" />
+    <path d="M0,200 C220,120 320,300 520,220 C670,160 740,240 800,200" stroke="url(#line-grad-2)" stroke-width="0.8" />
+
+    <path d="M0,420 C180,500 340,320 540,410 C680,470 740,390 800,420" stroke="url(#line-grad-2)" stroke-width="1.5" />
+    <path d="M0,465 C190,545 350,365 550,455 C690,515 750,435 800,465" stroke="url(#line-grad-1)" stroke-width="1" />
+    <path d="M0,510 C200,590 360,410 560,500 C700,560 760,480 800,510" stroke="url(#line-grad-2)" stroke-width="0.75" />
+
+    <path d="M0,690 C240,610 380,770 600,680 C710,635 760,710 800,690" stroke="url(#line-grad-1)" stroke-width="1.2" />
+    <path d="M0,730 C250,650 390,810 610,720 C720,675 770,750 800,730" stroke="url(#line-grad-2)" stroke-width="0.8" />
+  </g>
+
+  
+  <g stroke="#38BDF8" stroke-opacity="0.16" stroke-width="0.8" fill="none">
+    <polygon points="140,90 260,145 190,235" />
+    <polygon points="560,290 690,250 640,375" />
+    <polygon points="280,560 410,615 330,710" />
+    <line x1="260" y1="145" x2="560" y2="290" stroke-dasharray="4 6" />
+    <line x1="640" y1="375" x2="410" y2="615" stroke-dasharray="4 6" />
+  </g>
+
+  
+  <g fill="#38BDF8">
+    <circle cx="140" cy="90" r="2.5" fill-opacity="0.45" />
+    <circle cx="260" cy="145" r="3" fill-opacity="0.6" />
+    <circle cx="190" cy="235" r="2" fill-opacity="0.35" />
+    <circle cx="560" cy="290" r="3" fill-opacity="0.55" />
+    <circle cx="690" cy="250" r="2" fill-opacity="0.4" />
+    <circle cx="640" cy="375" r="2.5" fill-opacity="0.5" />
+    <circle cx="280" cy="560" r="2.5" fill-opacity="0.45" />
+    <circle cx="410" cy="615" r="3" fill-opacity="0.6" />
+    <circle cx="330" cy="710" r="2" fill-opacity="0.35" />
+  </g>
+</svg>
